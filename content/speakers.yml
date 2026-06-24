@@ -1,0 +1,22 @@
+speakers:
+  - name: "To be confirmed"
+    role: "Keynote speaker"
+    affiliation: "To be confirmed"
+    country: ""
+    bio: "Speaker information will be added after public confirmation."
+    image: ""
+    public: true
+  - name: "To be confirmed"
+    role: "Symposium participant"
+    affiliation: "To be confirmed"
+    country: ""
+    bio: "Participant information will be added after public confirmation."
+    image: ""
+    public: true
+  - name: "To be confirmed"
+    role: "Knowledge co-creation contributor"
+    affiliation: "To be confirmed"
+    country: ""
+    bio: "Contributor information will be added after public confirmation."
+    image: ""
+    public: true

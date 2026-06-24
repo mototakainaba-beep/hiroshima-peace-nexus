@@ -1,0 +1,66 @@
+partners:
+  - name: "Hiroshima University"
+    logo: ""
+    url: ""
+    category: "Host"
+    public: true
+  - name: "Peace Winds Japan (PWJ)"
+    logo: ""
+    url: ""
+    category: "Organizer"
+    public: true
+  - name: "Deloitte Tohmatsu Well-being Foundation"
+    logo: ""
+    url: ""
+    category: "Supporter"
+    public: true
+  - name: "Japan Keirin Autorace Foundation"
+    logo: ""
+    url: ""
+    category: "Supporter"
+    public: true
+  - name: "World Health Organization (WHO)"
+    logo: ""
+    url: ""
+    category: "Participating organization - to be confirmed"
+    public: true
+  - name: "Mercy Malaysia"
+    logo: ""
+    url: ""
+    category: "Participating organization - to be confirmed"
+    public: true
+  - name: "Japan Disaster Relief (JDR)"
+    logo: ""
+    url: ""
+    category: "Participating organization - to be confirmed"
+    public: true
+  - name: "Disaster Medical Assistance Team (DMAT)"
+    logo: ""
+    url: ""
+    category: "Participating organization - to be confirmed"
+    public: true
+  - name: "Tokushukai Medical Assistance Team (TMAT)"
+    logo: ""
+    url: ""
+    category: "Participating organization - to be confirmed"
+    public: true
+  - name: "Humanitarian Medical Assistance (HuMA)"
+    logo: ""
+    url: ""
+    category: "Participating organization - to be confirmed"
+    public: true
+  - name: "Japanese Red Cross Society"
+    logo: ""
+    url: ""
+    category: "Participating organization - to be confirmed"
+    public: true
+  - name: "AUSMAT"
+    logo: ""
+    url: ""
+    category: "Participating organization - to be confirmed"
+    public: true
+  - name: "Polish Center for International Aid (PCPM)"
+    logo: ""
+    url: ""
+    category: "Participating organization - to be confirmed"
+    public: true

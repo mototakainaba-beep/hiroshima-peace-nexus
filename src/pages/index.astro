@@ -1,0 +1,241 @@
+---
+import fs from "node:fs";
+import path from "node:path";
+import YAML from "yaml";
+import BaseLayout from "../layouts/BaseLayout.astro";
+
+const contentDir = path.join(process.cwd(), "content");
+const loadYaml = (file) => YAML.parse(fs.readFileSync(path.join(contentDir, file), "utf8"));
+const withBase = (assetPath = "") => {
+  if (!assetPath) return "";
+  const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+  return `${base}/${assetPath.replace(/^\//, "")}`;
+};
+
+const event = loadYaml("event.yml");
+const agenda = loadYaml("agenda.yml");
+const themes = loadYaml("themes.yml").themes ?? [];
+const speakers = (loadYaml("speakers.yml").speakers ?? []).filter((speaker) => speaker.public !== false);
+const partners = (loadYaml("partners.yml").partners ?? []).filter((partner) => partner.public !== false);
+
+const heroImage = withBase(event.heroImage);
+const pageTitle = `${event.title} | ${event.meetingTitle}`;
+const description = `${event.title}, ${event.meetingTitle}, ${event.dates}, ${event.venue}, ${event.location}.`;
+---
+<BaseLayout title={pageTitle} description={description}>
+  <header class="site-header" aria-label="Site header">
+    <a class="brand" href="#top" aria-label="The Hiroshima Peace Nexus home">
+      <span class="brand-mark">HPN</span>
+      <span>{event.title}</span>
+    </a>
+    <nav class="nav-links" aria-label="Main navigation">
+      <a href="#about">About</a>
+      <a href="#program">Program</a>
+      <a href="#participants">Participants</a>
+      <a href="#venue">Venue</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero" style={`background-image: linear-gradient(90deg, rgba(12, 31, 45, 0.86), rgba(12, 31, 45, 0.52), rgba(12, 31, 45, 0.16)), url('${heroImage}');`}>
+      <div class="hero-inner">
+        <p class="eyebrow">{event.japaneseTitle}</p>
+        <h1>{event.title}</h1>
+        <p class="subtitle">{event.subtitle}</p>
+        <p class="meeting">{event.meetingTitle}</p>
+        <dl class="hero-facts" aria-label="Event facts">
+          <div>
+            <dt>Date</dt>
+            <dd>{event.dates}</dd>
+          </div>
+          <div>
+            <dt>Venue</dt>
+            <dd>{event.venue}, {event.location}</dd>
+          </div>
+        </dl>
+        <p class="tagline">{event.tagline}</p>
+      </div>
+    </section>
+
+    <section class="section intro-band" id="about">
+      <div class="section-inner two-column">
+        <div>
+          <p class="section-kicker">About</p>
+          <h2>A network for trust before crisis</h2>
+        </div>
+        <div class="prose">
+          {event.about.map((paragraph) => <p>{paragraph}</p>)}
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="overview">
+      <div class="section-inner">
+        <div class="section-heading">
+          <p class="section-kicker">Event Overview</p>
+          <h2>{event.meetingTitle}</h2>
+          <p>{event.overviewNote}</p>
+        </div>
+        <div class="overview-grid">
+          <div class="fact-card">
+            <span>Date</span>
+            <strong>{event.dates}</strong>
+          </div>
+          <div class="fact-card">
+            <span>Venue</span>
+            <strong>{event.venue}</strong>
+            <small>{event.location}</small>
+          </div>
+          <div class="fact-card">
+            <span>Language</span>
+            <strong>{event.language}</strong>
+          </div>
+          <div class="fact-card">
+            <span>Participation fee</span>
+            <strong>{event.participationFee}</strong>
+          </div>
+          <div class="fact-card">
+            <span>Hosted by</span>
+            <strong>{event.hostedBy}</strong>
+          </div>
+          <div class="fact-card">
+            <span>Organized by</span>
+            <strong>{event.organizedBy}</strong>
+          </div>
+          <div class="fact-card wide">
+            <span>Supported by</span>
+            <strong>{event.supportedBy.join(" / ")}</strong>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section muted" id="program">
+      <div class="section-inner">
+        <div class="section-heading">
+          <p class="section-kicker">Program</p>
+          <h2>Two days of policy, practice, and co-creation</h2>
+        </div>
+        <div class="program-days">
+          {agenda.days.map((day) => (
+            <article class="day-panel">
+              <div class="day-heading">
+                <p>{day.label} · {day.date}</p>
+                <h3>{day.theme}</h3>
+                <span>{day.summary}</span>
+              </div>
+              <ol class="session-list">
+                {day.sessions.map((session) => (
+                  <li>
+                    <time>{session.time}</time>
+                    <div>
+                      <h4>{session.title}</h4>
+                      <p>{session.description}</p>
+                      <small>Speakers: {session.speakers}</small>
+                    </div>
+                  </li>
+                ))}
+              </ol>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="themes">
+      <div class="section-inner">
+        <div class="section-heading">
+          <p class="section-kicker">Key Themes</p>
+          <h2>Shared priorities for humanitarian response</h2>
+        </div>
+        <div class="theme-grid">
+          {themes.map((theme) => (
+            <article class="theme-card">
+              <h3>{theme.title}</h3>
+              <p>{theme.description}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="section muted" id="participants">
+      <div class="section-inner">
+        <div class="section-heading">
+          <p class="section-kicker">Speakers / Participants</p>
+          <h2>Public profiles will be added as confirmed</h2>
+        </div>
+        <div class="speaker-grid">
+          {speakers.map((speaker) => {
+            const image = withBase(speaker.image);
+            return (
+              <article class="speaker-card">
+                {image ? (
+                  <img src={image} alt={`${speaker.name} portrait`} loading="lazy" />
+                ) : (
+                  <div class="avatar" aria-hidden="true">HPN</div>
+                )}
+                <div>
+                  <h3>{speaker.name}</h3>
+                  <p class="role">{speaker.role}</p>
+                  <p>{speaker.affiliation}</p>
+                  {speaker.country && <p>{speaker.country}</p>}
+                  <small>{speaker.bio}</small>
+                </div>
+              </article>
+            );
+          })}
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="partners">
+      <div class="section-inner">
+        <div class="section-heading">
+          <p class="section-kicker">Participating Organizations</p>
+          <h2>Organizations and partners</h2>
+        </div>
+        <div class="partner-grid">
+          {partners.map((partner) => {
+            const logo = withBase(partner.logo);
+            const content = logo ? (
+              <img src={logo} alt={`${partner.name} logo`} loading="lazy" />
+            ) : (
+              <strong>{partner.name}</strong>
+            );
+            return (
+              <article class="partner-tile">
+                {partner.url ? <a href={partner.url}>{content}</a> : content}
+                <span>{partner.category}</span>
+              </article>
+            );
+          })}
+        </div>
+      </div>
+    </section>
+
+    <section class="section venue-band" id="venue">
+      <div class="section-inner two-column">
+        <div>
+          <p class="section-kicker">Venue</p>
+          <h2>{event.venue}</h2>
+          <p>{event.location}</p>
+        </div>
+        <div class="venue-note">
+          <h3>Access</h3>
+          <p>{event.venueAccess}</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section contact-band" id="contact">
+      <div class="section-inner two-column">
+        <div>
+          <p class="section-kicker">Contact</p>
+          <h2>Event inquiries</h2>
+        </div>
+        <p class="contact-text">{event.contact}</p>
+      </div>
+    </section>
+  </main>
+</BaseLayout>
